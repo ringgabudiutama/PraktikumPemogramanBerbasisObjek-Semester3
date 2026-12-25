@@ -1,0 +1,29 @@
+package koperasigettersetter;
+
+public class Anggota {
+    private String nama;
+    private String alamat;
+    private float simpanan;
+
+    public void setNama(String nama){          // setter, getter
+        this.nama = nama;                      // nama dan alamat
+    }
+    public void setAlamat(String alamat){
+        this.alamat = alamat;
+    }
+    public String getNama(){
+        return nama;
+    }
+    public String getAlamat(){
+        return alamat;
+    }
+    public float getSimpanan(){                // getter simpanan
+        return simpanan;
+    }
+    public void setor(float uang){
+        simpanan += uang;
+    }
+    public void pinjam(float uang){
+        simpanan -= uang;
+    }
+}
