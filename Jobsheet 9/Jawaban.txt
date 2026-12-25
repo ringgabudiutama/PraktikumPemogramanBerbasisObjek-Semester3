@@ -1,0 +1,240 @@
+JOBSHEET 9 - ABSTRACT CLASS DAN INTERFACE
+==========================================
+
+Catatan: semua class ditulis tanpa package (default package). Karena Percobaan 1, 2, 3,
+dan Tugas memiliki nama class yang sama (misalnya Program), masing-masing disimpan di
+folder/project terpisah: Percobaan1, Percobaan2, Percobaan3, dan Tugas.
+
+
+==========================================
+PERTANYAAN PERCOBAAN 1
+==========================================
+
+1. Jalannya program dan mengapa output Ani dan Budi berbeda
+   Di main(), program membuat objek kucingKampung (Kucing) dan lumbaLumba (Ikan), lalu
+   dua objek Orang: Ani dan Budi. Ani memelihara kucing dan Budi memelihara ikan lewat
+   peliharaHewan(). Setelah itu masing-masing memanggil ajakPeliharaanJalanJalan(), yang
+   mencetak nama lalu memanggil this.hewanPeliharaan.bergerak().
+   Outputnya berbeda karena polimorfisme. Atribut hewanPeliharaan bertipe Hewan, tetapi
+   objek aslinya berbeda (Kucing untuk Ani, Ikan untuk Budi). Saat program berjalan,
+   Java memanggil method bergerak() milik objek aslinya (dynamic binding), sehingga
+   kucing mencetak "Berjalan dengan KAKI" dan ikan mencetak "Berenang dengan SIRIP".
+
+2. Menambahkan Hewan hewan = new Hewan();
+   Hasil kompilasi:
+     Program.java:3: error: Hewan is abstract; cannot be instantiated
+             Hewan hewan = new Hewan();
+                           ^
+     1 error
+   Penjelasan: Hewan adalah abstract class, jadi tidak dapat dibuat objeknya dengan new.
+   Objek harus dibuat dari class turunannya (Kucing atau Ikan).
+
+3. Menghapus method bergerak() dari class Ikan
+   Hasil kompilasi:
+     Ikan.java:1: error: Ikan is not abstract and does not override abstract method
+     bergerak() in Hewan
+     public class Ikan extends Hewan {
+            ^
+     1 error
+   Penjelasan: Tidak boleh. Class turunan yang bukan abstract wajib meng-override semua
+   abstract method milik induknya. Satu-satunya cara agar boleh tidak mengimplementasikan
+   adalah menjadikan Ikan juga abstract class, tetapi Ikan menjadi tidak bisa dibuat objeknya.
+
+4. Menambahkan public abstract void bernapas(); di class Ikan
+   Hasil kompilasi:
+     Ikan.java:1: error: Ikan is not abstract and does not override abstract method
+     bernapas() in Ikan
+     public class Ikan extends Hewan {
+            ^
+     1 error
+   Penjelasan: Aturan yang dilanggar adalah "class yang memiliki minimal satu abstract
+   method wajib dideklarasikan sebagai abstract class". Ikan masih berupa class biasa
+   (public class Ikan), padahal memiliki abstract method bernapas(). Solusinya, ubah menjadi
+   public abstract class Ikan, atau beri isi pada method bernapas().
+
+
+==========================================
+PERTANYAAN PERCOBAAN 2
+==========================================
+
+1. Mengapa pada langkah 7 terjadi error?
+   Pesan error:
+     Program.java: error: incompatible types: Mahasiswa cannot be converted to ICumlaude
+             pakRektor.beriSertifikatCumlaude(mhsBiasa);
+                                              ^
+   Penjelasan: Parameter beriSertifikatCumlaude() bertipe ICumlaude, sedangkan mhsBiasa
+   adalah objek Mahasiswa yang tidak meng-implements ICumlaude. Jadi Mahasiswa biasa tidak
+   dianggap Cumlaude.
+   Perbaikan: hapus baris pembuatan objek mhsBiasa ("Charlie") dan baris
+   pakRektor.beriSertifikatCumlaude(mhsBiasa); sehingga hanya Sarjana dan PascaSarjana
+   yang diberi sertifikat.
+
+2. Dapatkah kuliahDiKampus() dipanggil dari objek sarjanaCumlaude di class Program?
+   Bisa. sarjanaCumlaude bertipe Sarjana, dan Sarjana meng-extend Mahasiswa, sehingga
+   mewarisi method kuliahDiKampus(). Contoh hasil:
+     Aku mahasiswa, namaku Dini
+     Aku berkuliah di kampus.
+
+3. Dapatkah kuliahDiKampus() dipanggil dari parameter mahasiswaCumlaude di class Rektor?
+   Tidak bisa. Hasil kompilasi:
+     Rektor.java:5: error: cannot find symbol
+             mahasiswaCumlaude.kuliahDiKampus();
+                              ^
+       symbol:   method kuliahDiKampus()
+       location: variable mahasiswaCumlaude of type ICumlaude
+   Penjelasan: Tipe parameter mahasiswaCumlaude adalah ICumlaude. Lewat variabel bertipe
+   interface, hanya method yang ada di interface tersebut (lulus() dan meraihIPKTinggi())
+   yang dapat dipanggil. kuliahDiKampus() milik class Mahasiswa, bukan ICumlaude.
+
+4. Menghapus kata kunci public pada method lulus() di class Sarjana
+   Hasil kompilasi:
+     Sarjana.java:7: error: lulus() in Sarjana cannot implement lulus() in ICumlaude
+         void lulus() {
+              ^
+       attempting to assign weaker access privileges; was public
+     1 error
+   Penjelasan: Method di interface otomatis public. Method hasil implementasi tidak boleh
+   memiliki hak akses yang lebih sempit, sehingga wajib public. Setelah itu kode
+   dikembalikan seperti semula (public void lulus()).
+
+
+==========================================
+PERCOBAAN 3 - LANGKAH 5 (error dan perbaikan)
+==========================================
+   Pesan error:
+     Program.java: error: incompatible types: Sarjana cannot be converted to IBerprestasi
+             pakRektor.beriSertifikatMawapres(sarjanaCumlaude);
+   Penjelasan: Sarjana tidak meng-implements IBerprestasi, sehingga tidak bisa diberikan
+   ke parameter bertipe IBerprestasi. Perbaikan langkah 5: hapus baris
+   pakRektor.beriSertifikatMawapres(sarjanaCumlaude); sehingga hanya masterCumlaude yang
+   diberi sertifikat MAWAPRES (output INTERNASIONAL saja).
+   (Kode final di folder Percobaan3 sudah berupa hasil Pertanyaan 3, lihat di bawah.)
+
+
+==========================================
+PERTANYAAN PERCOBAAN 3
+==========================================
+
+1. Mengganti modifier menjadi protected dan private di IBerprestasi
+   Hasil kompilasi:
+     IBerprestasi.java:2: error: modifier protected not allowed here
+         protected abstract void menjuaraiKompetisi();
+                                 ^
+     IBerprestasi.java:3: error: illegal combination of modifiers: abstract and private
+         private abstract void membuatPublikasiIlmiah();
+                               ^
+     (ditambah error lanjutan di PascaSarjana, Sarjana, dan Rektor)
+     5 errors
+   Penjelasan: Method di interface adalah kontrak yang harus bisa diakses class lain,
+   sehingga tidak boleh protected. Method private tidak dapat di-override oleh class lain,
+   sehingga tidak boleh digabung dengan abstract. Kode lalu dikembalikan menjadi public.
+
+2. Menambahkan IBerprestasi prestasi = new IBerprestasi();
+   Hasil kompilasi:
+     Program.java:4: error: IBerprestasi is abstract; cannot be instantiated
+             IBerprestasi prestasi = new IBerprestasi();
+                                     ^
+     1 error
+   Penjelasan: Interface tidak memiliki constructor dan method-nya belum memiliki isi,
+   sehingga tidak dapat dibuat objeknya dengan new. Objek harus dibuat dari class yang
+   meng-implements interface tersebut (misalnya PascaSarjana).
+
+3. Sarjana Berprestasi (NASIONAL)
+   Modifikasi:
+   - Class Sarjana diubah menjadi:
+       public class Sarjana extends Mahasiswa implements ICumlaude, IBerprestasi
+     dan ditambahkan method:
+       menjuaraiKompetisi()     -> "Saya telah menjuarai kompetisi NASIONAL"
+       membuatPublikasiIlmiah() -> "Saya menerbitkan artikel di jurnal NASIONAL"
+   - Di Program, pakRektor.beriSertifikatMawapres(sarjanaCumlaude); dan
+     pakRektor.beriSertifikatMawapres(masterCumlaude); dipanggil.
+   Output:
+     Saya REKTOR, memberikan sertifikat MAWAPRES.
+     Selamat! Bagaimana Anda bisa berprestasi?
+     Saya telah menjuarai kompetisi NASIONAL
+     Saya menerbitkan artikel di jurnal NASIONAL
+     ----------------------------------------
+     Saya REKTOR, memberikan sertifikat MAWAPRES.
+     Selamat! Bagaimana Anda bisa berprestasi?
+     Saya telah menjuarai kompetisi INTERNASIONAL
+     Saya menerbitkan artikel di jurnal INTERNASIONAL
+     ----------------------------------------
+
+
+==========================================
+TUGAS
+==========================================
+
+Penjelasan kode:
+- Binatang: abstract class (hubungan "adalah") berisi atribut nama dan jmlKaki
+  (protected), constructor, setter/getter, dan displayBinatang() yang mencetak Nama dan
+  Jumlah Kaki.
+- IKarnivora dan IHerbivora: interface (hubungan "dapat") dengan method displayMakan().
+- Singa extends Binatang implements IKarnivora.
+- Keledai extends Binatang implements IHerbivora.
+- Gorilla extends Binatang implements IKarnivora, IHerbivora. Karena kedua interface
+  memiliki displayMakan() dengan signature yang sama, Gorilla cukup menulis satu method.
+- Setiap class turunan memiliki atribut suara dan warnaBulu (private), meng-override
+  displayBinatang() (memanggil super.displayBinatang() lalu mencetak Suara dan Warna Bulu),
+  dan displayData() yang memanggil displayMakan() lalu displayBinatang().
+
+UML:
+
+                     <<interface>>                 <<interface>>
+                      IKarnivora                     IHerbivora
+                 +displayMakan(): void          +displayMakan(): void
+                   ^             ^                ^            ^
+                   :             :                :            :
+              (implements)  (implements)    (implements)  (implements)
+                   :             :                :            :
+     +----------------+   +----------------+   +----------------+
+     |     Singa      |   |    Gorilla     |   |    Keledai     |
+     |----------------|   |----------------|   |----------------|
+     | -suara: String |   | -suara: String |   | -suara: String |
+     | -warnaBulu:    |   | -warnaBulu:    |   | -warnaBulu:    |
+     |    String      |   |    String      |   |    String      |
+     |----------------|   |----------------|   |----------------|
+     | +Singa(...)    |   | +Gorilla(...)  |   | +Keledai(...)  |
+     | +displayMakan()|   | +displayMakan()|   | +displayMakan()|
+     | +displayBina-  |   | +displayBina-  |   | +displayBina-  |
+     |   tang()       |   |   tang()       |   |   tang()       |
+     | +displayData() |   | +displayData() |   | +displayData() |
+     +----------------+   +----------------+   +----------------+
+              \                   |                    /
+               \---------------- (extends) -----------/
+                                  v
+                     +---------------------------+
+                     |   <<abstract>> Binatang   |
+                     |---------------------------|
+                     | #nama: String             |
+                     | #jmlKaki: int             |
+                     |---------------------------|
+                     | +Binatang(String, int)    |
+                     | +setNama(String): void    |
+                     | +getNama(): String        |
+                     | +setKaki(int): void       |
+                     | +getKaki(): int           |
+                     | +displayBinatang(): void  |
+                     +---------------------------+
+
+Output:
+  Jenis: Herbivora
+  Makanan: Tumbuhan
+  Nama: Keledai
+  Jumlah Kaki: 4
+  Suara: Hehehehe
+  Warna Bulu: Abu-Abu
+
+  Jenis: Karnivora + Herbivora
+  Makanan: Daging + Tumbuhan
+  Nama: Gulali
+  Jumlah Kaki: 4
+  Suara: Haaum Hauum
+  Warna Bulu: Hitam Manis
+
+  Jenis: Karnivora
+  Makanan: Daging
+  Nama: CingaCing
+  Jumlah Kaki: 4
+  Suara: Roaar Roaaar
+  Warna Bulu: Coklat

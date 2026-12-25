@@ -1,0 +1,23 @@
+TUGAS MANDIRI - PERTEMUAN 11
+
+1. Bank.totalAssets()
+   Kode ada di src/id/ac/polinema/Bank.java, dipanggil di Main.java.
+   Output tambahan di baris terakhir:  Total assets: 776400.0
+   (505000 + 200000 + 71400)
+
+2(a) Perbedaan kecepatan pencarian
+   Pada array, findAccount() memeriksa elemen satu per satu dari awal sampai
+   nomor rekening ketemu, sehingga waktunya tumbuh sebanding dengan jumlah
+   data (O(n)). Pada Map, nomor rekening diubah lewat hash menjadi lokasi
+   penyimpanan, sehingga data langsung ditemukan tanpa memeriksa elemen lain
+   (rata-rata O(1)), tetap cepat walaupun rekeningnya sangat banyak.
+
+2(b) Mengapa Bank.java tidak perlu diubah
+   Bank hanya mengenal interface AccountRepository (save, findByNumber,
+   findAll), bukan InMemoryAccountRepository atau Map, dan implementasinya
+   diberikan lewat konstruktor. JdbcAccountRepository cukup mengimplementasikan
+   interface yang sama, sehingga semua pemanggilan di Bank tetap valid. Hanya
+   satu baris di Main yang berubah: new Bank(new JdbcAccountRepository()).
+   Prinsip SOLID yang membuat ini mungkin adalah Dependency Inversion Principle:
+   kelas tingkat tinggi bergantung pada abstraksi (interface), bukan pada
+   implementasi konkret.
